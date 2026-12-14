@@ -1,4 +1,4 @@
-package org.example.tarea_02.config;
+package org.guille.tarea_02.config;
 
 import org.guille.tarea_02.servicio.JwtService;
 import org.springframework.context.annotation.Bean;

@@ -1,4 +1,4 @@
-package org.example.tarea_02.dto;
+package org.guille.tarea_02.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

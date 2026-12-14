@@ -1,4 +1,4 @@
-package org.example.tarea_02;
+package org.guille.tarea_02;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

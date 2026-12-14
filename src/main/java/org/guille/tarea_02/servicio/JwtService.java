@@ -1,4 +1,4 @@
-package org.example.tarea_02.servicio;
+package org.guille.tarea_02.servicio;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;

@@ -1,4 +1,4 @@
-package org.example.tarea_02.servicio;
+package org.guille.tarea_02.servicio;
 
 import lombok.AllArgsConstructor;
 import org.guille.tarea_02.modelo.AuthUser;

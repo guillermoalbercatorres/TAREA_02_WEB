@@ -1,4 +1,4 @@
-package org.example.tarea_02.controlador;
+package org.guille.tarea_02.controlador;
 
 import org.guille.tarea_02.dto.LoginRequest;
 import org.guille.tarea_02.dto.RegisterRequest;

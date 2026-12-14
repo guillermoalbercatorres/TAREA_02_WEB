@@ -1,4 +1,4 @@
-package org.example.tarea_02.repositorio;
+package org.guille.tarea_02.repositorio;
 
 import org.guille.tarea_02.modelo.Incidencia;
 import org.springframework.data.jpa.repository.JpaRepository;

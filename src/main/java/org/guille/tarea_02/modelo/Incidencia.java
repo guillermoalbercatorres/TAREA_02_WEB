@@ -1,4 +1,4 @@
-package org.example.tarea_02.modelo;
+package org.guille.tarea_02.modelo;
 
 import jakarta.persistence.*;
 import lombok.*;
