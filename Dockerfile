@@ -1,24 +1,15 @@
-# PASO 1: BUILDER - Compila el código (necesita JDK + Maven)
-FROM eclipse-temurin:21-jdk-alpine AS builder
-# Instala Maven
-RUN apk add --no-cache maven
-# Directorio de trabajo
+# --- Etapa 1: compilar el JAR con Maven y JDK 21 ---
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
-# Copia los archivos necesarios para la compilación
 COPY pom.xml .
-COPY src /app/src
-# Compila el proyecto y genera el JAR
-RUN mvn clean package -DskipTests
+RUN mvn -q dependency:go-offline
+COPY src ./src
+RUN mvn -q -DskipTests package
 
-# PASO 2: FINAL - Ejecuta la aplicación (solo necesita JRE)
-FROM eclipse-temurin:21-jre-alpine
-# Directorio de trabajo
+# --- Etapa 2: imagen ligera solo con el JRE ---
+FROM eclipse-temurin:21-jre
 WORKDIR /app
-# Copia el JAR compilado de la etapa 'builder'
-COPY --from=builder /app/target/*.jar app.jar
-# Configuración del puerto para Render
-ENV PORT=10000
-EXPOSE 10000
-# Comando de arranque
-ENTRYPOINT ["java", "-jar", "app.jar"]
-```[cite: 1]
+COPY --from=build /app/target/*.jar app.jar
+ENV SPRING_PROFILES_ACTIVE=prod
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
